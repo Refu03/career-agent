@@ -1,0 +1,85 @@
+project:
+  name: career-agent
+  version: "1.0.0"
+  environment: windows-11-powershell
+  antigravity_cli_min_version: "1.5.0"
+
+orchestrator:
+  default_mode: READ_ONLY
+  max_delegation_depth: 2
+  log_level: info
+  redact_secrets: true
+
+paths:
+  identity_dir: identity
+  agents_dir: agents
+  skills_dir: skills
+  templates_dir: templates
+  workspace_dir: workspace
+  python_dir: python
+
+focus_areas:
+  - Financial Mathematics
+  - Quantitative Finance
+  - Quantitative Research
+  - Financial Engineering
+  - Investment Banking
+  - Financial Markets
+  - Python
+  - Statistics and Econometrics
+  - Mathematical Modelling
+  - Data Analysis and Software Engineering
+
+agents:
+  - id: orchestrator
+    name: Career Orchestrator
+    spec: agents/orchestrator.md
+    default_mode: READ_ONLY
+    skills: []
+  - id: linkedin-agent
+    name: LinkedIn Agent
+    spec: agents/linkedin-agent.md
+    default_mode: READ_ONLY
+    skills:
+      - 01-linkedin-profile-auditor
+      - 02-linkedin-profile-optimization
+      - 03-linkedin-content-strategist
+      - 04-linkedin-networking-intelligence
+      - 05-recruiter-keyword-intelligence
+      - 07-resume-engineering
+  - id: github-agent
+    name: GitHub Agent
+    spec: agents/github-agent.md
+    default_mode: READ_ONLY
+    skills:
+      - 08-github-profile-optimization
+      - 09-github-repository-auditor
+      - 10-github-readme-engineer
+      - 16-software-architecture-engineer
+      - 19-technical-documentation-engineer
+  - id: quantitative-agent
+    name: Quantitative Development Agent
+    spec: agents/quantitative-agent.md
+    default_mode: PROPOSE
+    skills:
+      - 11-python-engineering
+      - 12-quantitative-finance-researcher
+      - 13-financial-mathematics-engineer
+      - 14-statistical-analysis-engineer
+      - 15-data-visualization-engineer
+  - id: research-agent
+    name: Research Agent
+    spec: agents/research-agent.md
+    default_mode: READ_ONLY
+    skills:
+      - 05-recruiter-keyword-intelligence
+      - 06-career-strategy-analyst
+      - 20-research-intelligence-agent
+  - id: quality-agent
+    name: Quality Assurance Agent
+    spec: agents/quality-agent.md
+    default_mode: READ_ONLY
+    skills:
+      - 17-code-review-engineer
+      - 18-testing-quality-assurance
+      - 19-technical-documentation-engineer

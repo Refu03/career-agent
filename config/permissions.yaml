@@ -1,0 +1,65 @@
+default_mode: READ_ONLY
+
+modes:
+  READ_ONLY:
+    description: Inspect local files, read public or authorized remote metadata, run research, and produce analysis reports without mutating external accounts.
+    allowed_actions:
+      - local_read
+      - remote_read_authorized
+      - research_query
+      - generate_report
+  PROPOSE:
+    description: Create or edit local files, drafts, branches, diffs, and run local tests without mutating remote accounts or publishing content.
+    allowed_actions:
+      - local_read
+      - remote_read_authorized
+      - research_query
+      - generate_report
+      - local_write
+      - create_draft
+      - prepare_git_branch
+      - run_local_tests
+  EXECUTE_WITH_APPROVAL:
+    description: Execute a single, exact, user-previewed and explicitly approved external write action in the current session.
+    allowed_actions:
+      - local_read
+      - remote_read_authorized
+      - research_query
+      - generate_report
+      - local_write
+      - create_draft
+      - prepare_git_branch
+      - run_local_tests
+      - github_push_approved
+      - github_pr_approved
+      - github_metadata_approved
+      - linkedin_edit_approved
+      - linkedin_publish_approved
+      - linkedin_message_approved
+
+approval_policy:
+  require_explicit_current_session_approval: true
+  require_preview_before_approval: true
+  action_specific_only: true
+  allow_blanket_approval: false
+  external_write_actions:
+    - github_push_approved
+    - github_pr_approved
+    - github_metadata_approved
+    - linkedin_edit_approved
+    - linkedin_publish_approved
+    - linkedin_message_approved
+
+forbidden_actions:
+  - password_collection
+  - cookie_extraction
+  - mfa_bypass
+  - captcha_bypass
+  - access_control_bypass
+  - rate_limit_evasion
+  - unapproved_publishing
+  - unapproved_messaging
+  - git_force_push
+  - github_repo_delete
+  - secret_disclosure
+  - fabricated_personal_claim

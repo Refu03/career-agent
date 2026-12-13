@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "career-fs": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem@2.4.3",
+        "."
+      ]
+    },
+    "github-remote": {
+      "url": "https://api.githubcopilot.com/mcp/"
+    },
+    "playwright-visible": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.87"
+      ]
+    }
+  }
+}

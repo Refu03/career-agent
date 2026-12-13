@@ -1,0 +1,65 @@
+﻿antigravity:
+  project_rules_file: AGENTS.md
+  skills_manifest: .agents/skills.json
+  hooks_file: .agents/hooks.json
+  global_mcp_config: "~/.gemini/config/mcp_config.json"
+  workspace_mcp_plugin: ".agents/plugins/career-mcp"
+
+github:
+  preferred_interface: gh_cli_or_rest_api
+  api_base_url: "https://api.github.com"
+  token_env_var: GITHUB_TOKEN
+  read_only_default: true
+  require_new_branch_for_changes: true
+  allow_force_push: false
+
+linkedin:
+  automation_policy: user_provided_or_visible_approved_session_only
+  allow_auto_publish: false
+  allow_auto_message: false
+  allow_cookie_or_password_storage: false
+  manual_fallback_required: true
+
+mcp_servers:
+  filesystem:
+    enabled: false
+    trust: false
+    transport: stdio
+    package: "@modelcontextprotocol/server-filesystem@2.4.3"
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-filesystem@2.4.3"
+      - "."
+    scope: project_root_only
+    permissions: read_write_within_workspace
+    windows_compatible: true
+    notes: "Built-in Antigravity file tools already cover local files; enable only if an external MCP client needs scoped filesystem access."
+  github:
+    enabled: false
+    trust: false
+    transport: http
+    url: "https://api.githubcopilot.com/mcp/"
+    auth_env_var: GITHUB_TOKEN
+    permissions: least_privilege_repo_read_and_approved_pr
+    windows_compatible: true
+    notes: "Official GitHub remote Streamable HTTP MCP server. Do NOT use deprecated @modelcontextprotocol/server-github. Alternative: GitHub CLI (gh) or REST API."
+  playwright:
+    enabled: false
+    trust: false
+    transport: stdio
+    package: "@playwright/mcp@0.0.87"
+    command: npx
+    args:
+      - "-y"
+      - "@playwright/mcp@0.0.87"
+    permissions: visible_user_controlled_browser_session_only
+    windows_compatible: true
+    notes: "Requires Chromium installed (`npx playwright install chromium`). Never extract cookies/passwords or bypass CAPTCHA/MFA."
+  research:
+    enabled: false
+    trust: false
+    transport: builtin
+    permissions: read_only_web_and_docs_search
+    windows_compatible: true
+    notes: "Uses Antigravity built-in search/documentation tools; record URL, publisher, and retrieval date."
